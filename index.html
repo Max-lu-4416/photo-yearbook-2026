@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b1424">
+  <title>2026 摄影年报</title>
+  <link rel="stylesheet" href="assets/yearbook.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">跳到正文</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#overview" aria-label="回到年报开头"><span class="aperture-icon" aria-hidden="true"></span>年度影像档案</a>
+      <nav class="site-nav" aria-label="年报导航">
+        <a href="#rhythm">拍摄节奏</a>
+        <a href="#footprints">足迹地图</a>
+        <a href="#rankings">排行榜</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section class="hero" id="overview" aria-labelledby="report-title">
+      <img id="hero-photo" class="hero-photo" alt="" fetchpriority="high">
+      <div class="hero-cover"></div>
+      <div class="hero-copy">
+        <p class="hero-period" id="hero-period">2026.01.27 — 2026.10.06</p>
+        <h1 id="report-title"><span>2026</span>摄影年报</h1>
+        <p class="hero-summary">从爪哇的火山晨光，到新疆的湖岸，再到香港入夜后的街头。</p>
+        <a class="hero-link" href="#footprints">沿地图回看这一年 <span aria-hidden="true">↘</span></a>
+      </div>
+      <p id="hero-caption" class="photo-caption"></p>
+    </section>
+
+    <section class="headline-stats" aria-label="年度拍摄数据">
+      <div class="headline-stat"><span>有效拍摄张数</span><strong data-stat="total">8,085</strong></div>
+      <div class="headline-stat"><span>拍摄天数</span><strong data-stat="days">26</strong><small id="active-months">分布在 7 个月</small></div>
+      <div class="headline-stat"><span>拍摄最多的月份</span><strong data-stat="peak-month">7<span>月</span></strong><small id="peak-caption">4,531 张 · 占 56.0%</small></div>
+      <div class="headline-stat"><span>最忙的一天</span><strong data-stat="peak-day">07<span>/</span>10</strong><small id="peak-day-caption">1,050 张</small></div>
+    </section>
+
+    <section class="section" id="rhythm" aria-labelledby="rhythm-title">
+      <div class="section-heading">
+        <h2 id="rhythm-title">拍摄节奏</h2>
+      </div>
+      <div class="rhythm-row">
+        <article class="panel months-panel" aria-labelledby="month-title">
+          <div class="panel-heading"><h3 id="month-title">每月拍摄量</h3><span class="dim">单位 · 张</span></div>
+          <div class="month-chart" aria-label="2026 年每月拍摄量">
+            <div id="chart-axis" class="chart-axis" aria-hidden="true"></div>
+            <div id="month-bars" class="month-bars"></div>
+          </div>
+        </article>
+        <article class="panel month-detail" id="month-detail" aria-live="polite"></article>
+      </div>
+
+      <article class="panel calendar-panel" aria-labelledby="calendar-title">
+        <div class="panel-heading calendar-heading">
+          <h3 id="calendar-title">拍摄热力日历</h3>
+          <div class="heat-legend" aria-label="拍摄量颜色从零到五百张以上">
+            <span>少</span><i class="heat-0"></i><i class="heat-1"></i><i class="heat-2"></i><i class="heat-3"></i><i class="heat-4"></i><i class="heat-5"></i><span>多</span>
+          </div>
+        </div>
+        <div class="calendar-scroll" id="calendar-scroll">
+          <div class="calendar-inner">
+            <div class="weekday-labels" aria-hidden="true"><span>一</span><span>三</span><span>五</span><span>日</span></div>
+            <div class="calendar-stack">
+              <div id="calendar-months" class="calendar-months" aria-hidden="true"></div>
+              <div class="calendar-grid" id="calendar-grid" aria-label="2026 年按天统计的拍摄日历"></div>
+            </div>
+          </div>
+        </div>
+        <div id="day-detail" class="day-detail" aria-live="polite"></div>
+      </article>
+    </section>
+
+    <section class="section" id="footprints" aria-labelledby="map-title">
+      <div class="section-heading">
+        <h2 id="map-title">拍摄足迹</h2>
+      </div>
+      <div class="panel map-panel">
+        <div class="map-header">
+          <div id="map-filters" class="segments" aria-label="地图区域">
+            <button type="button" data-view="overview" aria-pressed="true">全览</button>
+            <button type="button" data-view="xinjiang" aria-pressed="false">新疆</button>
+            <button type="button" data-view="indonesia" aria-pressed="false">印度尼西亚</button>
+            <button type="button" data-view="shanghai" aria-pressed="false">上海</button>
+          </div>
+        </div>
+        <div class="map-layout">
+          <div id="map-surface" class="map-surface">
+            <canvas id="map-canvas" aria-hidden="true"></canvas>
+            <div id="map-markers" class="map-markers" aria-label="地图上的拍摄地点"></div>
+          </div>
+          <article id="place-detail" class="place-detail" aria-live="polite"></article>
+        </div>
+        <div id="place-list" class="place-list" aria-label="拍摄地点列表"></div>
+      </div>
+    </section>
+
+    <section class="section" id="rankings" aria-labelledby="rank-title">
+      <div class="section-heading rank-heading">
+        <h2 id="rank-title">拍摄排行榜</h2>
+        <div id="rank-filters" class="segments" aria-label="排行榜按设备筛选">
+          <button type="button" data-group="nikon" aria-pressed="true">尼康相机</button>
+          <button type="button" data-group="all" aria-pressed="false">全部设备</button>
+          <button type="button" data-group="dji" aria-pressed="false">DJI 航拍</button>
+        </div>
+      </div>
+      <div id="rank-cards" class="rank-cards"></div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <details class="method">
+      <summary>数据范围与统计口径</summary>
+      <p id="method-counts"></p>
+      <p>拍摄天数按日期去重。连拍、包围曝光和全景素材保留各自的原始帧。镜头按规格归组，DJI Mini 3 的照片计入 24mm，光圈榜只统计尼康相机。</p>
+      <p>地图圆点按拍摄张数缩放。区域位置来自相册地名和 GPS，新疆分站以每个拍摄日的 GPS 中位位置标点。<a href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/" target="_blank" rel="noopener noreferrer">底图 · Natural Earth</a></p>
+    </details>
+    <a href="#overview">返回顶部 ↑</a>
+  </footer>
+  <noscript><p class="wrap">请启用 JavaScript 以查看日历、地图和排行榜。</p></noscript>
+
+  <script src="assets/report-data.js" defer></script>
+  <script src="assets/map-land.js" defer></script>
+  <script src="assets/yearbook.js" defer></script>
+  <!--
+  Copyright 2013-2019 Michael Bostock
+
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.
+
+  -->
+</body>
+</html>
